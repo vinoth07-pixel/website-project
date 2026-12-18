@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Eye, MapPin, BedDouble, Maximize2 } from 'lucide-react';
+import { ArrowUpRight, Eye, GraduationCap, BookOpen, CalendarCheck } from 'lucide-react';
 import { PORTFOLIO_PROJECTS } from '../data/agencyData';
 
-export function RealEstateMockupVisual({ compact = false }) {
+export function AcademicsMockupVisual({ compact = false }) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#EAE5DC] via-[#DFD8CC] to-[#D4CBB9] p-4 sm:p-5 flex items-center justify-center select-none">
+    <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#E7EEF6] via-[#DCE6F2] to-[#CFDCEE] p-4 sm:p-5 flex items-center justify-center select-none">
       {/* Subtle architectural background accent */}
-      <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-amber-500/15 blur-2xl" />
+      <div className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-sky-500/15 blur-2xl" />
 
       {/* Desktop Browser Frame */}
       <div
@@ -22,66 +22,66 @@ export function RealEstateMockupVisual({ compact = false }) {
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </div>
           <span className="rounded bg-white/10 px-2 py-0.5 text-[8px] text-zinc-300">
-            aureliaestates.com
+            brightbridgeschool.edu.in
           </span>
-          <span className="text-[8px] text-amber-300 font-semibold">RERA Verified</span>
+          <span className="text-[8px] text-sky-300 font-semibold">CBSE &amp; IB</span>
         </div>
 
         {/* Mock Site Content */}
         <div className="relative h-36 sm:h-40 overflow-hidden">
           <img
-            src="/images/industry-realestate.jpg"
-            alt="Aurelia Estates luxury villa preview"
+            src="/images/industry-academics.jpg"
+            alt="BrightBridge Global School campus preview"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1115]/80 via-[#0F1115]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/85 via-[#0F172A]/45 to-transparent" />
 
           {/* Top Nav inside site */}
           <div className="absolute top-2.5 inset-x-3 flex items-center justify-between text-white">
             <span className="font-display text-[10px] font-bold tracking-wider">
-              AURELIA ESTATES
+              BRIGHTBRIDGE GLOBAL
             </span>
             <div className="flex items-center gap-2 text-[8px] text-zinc-200">
-              <span>Villas</span>
-              <span>Penthouses</span>
-              <span className="rounded bg-amber-500 px-1.5 py-0.5 font-semibold text-[#0F1115]">
-                Book Visit
+              <span>Academics</span>
+              <span>Campus</span>
+              <span className="rounded bg-sky-500 px-1.5 py-0.5 font-semibold text-white">
+                Apply 2026
               </span>
             </div>
           </div>
 
           {/* Hero text inside mockup */}
-          <div className="absolute bottom-3 left-3 max-w-[65%] text-white">
-            <p className="text-[8px] uppercase tracking-widest text-amber-300 font-semibold">
-              Signature Residences
+          <div className="absolute bottom-3 left-3 max-w-[68%] text-white">
+            <p className="text-[8px] uppercase tracking-widest text-sky-300 font-semibold">
+              Admissions Open • K-12
             </p>
             <p className="font-display text-xs sm:text-sm font-bold leading-tight mt-0.5">
-              Architectural Living, Crafted for Legacy
+              Shaping Curious Minds for a Global Future
             </p>
           </div>
         </div>
 
-        {/* Property Listing Strip */}
+        {/* Academic Programs Strip */}
         <div className="grid grid-cols-3 gap-2 bg-white p-2.5">
           <div className="rounded-lg border border-zinc-100 bg-[#F8F7F4] p-1.5">
-            <p className="text-[8px] font-bold text-[#0F1115] truncate">Skyline Villa 04</p>
+            <p className="text-[8px] font-bold text-[#0F1115] truncate">Primary Wing</p>
             <p className="text-[8px] text-zinc-500 flex items-center gap-0.5 mt-0.5">
-              <MapPin className="h-2 w-2 text-amber-600" /> Whitefield
+              <BookOpen className="h-2 w-2 text-sky-600" /> Grades 1–5
             </p>
-            <p className="text-[9px] font-bold text-amber-700 mt-1">₹4.8 Cr</p>
+            <p className="text-[9px] font-bold text-sky-700 mt-1">Inquiry-Led</p>
           </div>
           <div className="rounded-lg border border-zinc-100 bg-[#F8F7F4] p-1.5">
-            <p className="text-[8px] font-bold text-[#0F1115] truncate">Veranda Suite</p>
+            <p className="text-[8px] font-bold text-[#0F1115] truncate">Senior STEM</p>
             <p className="text-[8px] text-zinc-500 flex items-center gap-0.5 mt-0.5">
-              <BedDouble className="h-2 w-2 text-amber-600" /> 4 BHK Duplex
+              <GraduationCap className="h-2 w-2 text-sky-600" /> Grades 6–12
             </p>
-            <p className="text-[9px] font-bold text-amber-700 mt-1">₹3.2 Cr</p>
+            <p className="text-[9px] font-bold text-sky-700 mt-1">99.4% Pass</p>
           </div>
           <div className="rounded-lg border border-zinc-100 bg-[#0F1115] p-1.5 text-white flex flex-col justify-between">
             <p className="text-[8px] text-zinc-300 flex items-center gap-0.5">
-              <Maximize2 className="h-2 w-2 text-amber-400" /> Floor Plans
+              <CalendarCheck className="h-2 w-2 text-sky-400" /> Campus Tour
             </p>
-            <p className="text-[8px] font-semibold text-amber-400">WhatsApp Tour →</p>
+            <p className="text-[8px] font-semibold text-sky-400">WhatsApp Desk →</p>
           </div>
         </div>
       </div>
@@ -92,15 +92,15 @@ export function RealEstateMockupVisual({ compact = false }) {
           <span className="h-1 w-5 rounded-full bg-zinc-700" />
         </div>
         <img
-          src="/images/industry-realestate.jpg"
-          alt="Mobile real estate preview"
+          src="/images/industry-academics.jpg"
+          alt="Mobile academic admissions preview"
           className="h-12 w-full object-cover"
         />
         <div className="p-1.5 text-left">
           <p className="text-[7px] font-bold text-[#0F1115] leading-tight">
-            Private Tour
+            Admissions
           </p>
-          <p className="text-[6px] text-zinc-500 mt-0.5">Instant Slot</p>
+          <p className="text-[6px] text-zinc-500 mt-0.5">Book Visit</p>
           <div className="mt-1 rounded bg-emerald-600 py-0.5 text-center text-[6px] font-bold text-white">
             WhatsApp
           </div>
@@ -110,7 +110,7 @@ export function RealEstateMockupVisual({ compact = false }) {
   );
 }
 
-const FILTER_TABS = ['All', 'Coaching', 'Academics', 'Real Estate'];
+const FILTER_TABS = ['All', 'Coaching', 'Academics'];
 
 export default function PortfolioSection({ onViewProject }) {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -179,8 +179,8 @@ export default function PortfolioSection({ onViewProject }) {
                 onClick={() => onViewProject(project)}
                 className="relative overflow-hidden rounded-[20px] aspect-[16/10] bg-zinc-100 cursor-pointer"
               >
-                {project.customVisual === 'realestate-mockup' ? (
-                  <RealEstateMockupVisual />
+                {project.customVisual === 'academics-mockup' ? (
+                  <AcademicsMockupVisual />
                 ) : (
                   <img
                     src={project.image}

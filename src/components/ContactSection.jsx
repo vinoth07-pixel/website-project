@@ -187,7 +187,7 @@ export default function ContactSection({ preselectedType, prefilledNote, formRef
               </h3>
               <p className="mt-2 text-sm text-emerald-100/90 leading-relaxed">
                 Speak directly with our lead web strategist to discuss pricing, timeline, and live
-                demos for your coaching centre, school, or real estate project.
+                demos for your coaching centre, school, college, or university website.
               </p>
 
               <a
@@ -395,7 +395,7 @@ export default function ContactSection({ preselectedType, prefilledNote, formRef
                         value={formData.businessName}
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        placeholder="e.g., Horizon Academy / Crest Realty"
+                        placeholder="e.g., Horizon Coaching / Oakridge School"
                         className={inputBaseClass('businessName')}
                         aria-invalid={Boolean(
                           errors.businessName && touched.businessName
@@ -505,7 +505,7 @@ export default function ContactSection({ preselectedType, prefilledNote, formRef
                       value={formData.requirements}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      placeholder="Tell us about your business goals, pages needed (e.g., course batches, admissions portal, property listings), and target launch timeline..."
+                      placeholder="Tell us about your institute goals, pages needed (e.g., course batches, topper results, admissions portal), and target launch timeline..."
                       className={inputBaseClass('requirements')}
                       aria-invalid={Boolean(
                         errors.requirements && touched.requirements

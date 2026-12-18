@@ -28,7 +28,7 @@ export default function Hero({ onExploreServices, onFreeConsultation }) {
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-sm">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse-soft" />
               <span className="text-xs font-semibold tracking-wide text-zinc-700">
-                Web Agency for Coaching, Academics &amp; Real Estate
+                Web Agency for Coaching Centres &amp; Academic Institutions
               </span>
             </div>
 
@@ -137,7 +137,7 @@ export default function Hero({ onExploreServices, onFreeConsultation }) {
                   Conversion Lift
                 </p>
                 <p className="font-display text-sm font-bold text-[#0F1115]">
-                  +240% Student &amp; Buyer Leads
+                  +240% Student &amp; Admission Leads
                 </p>
               </div>
             </div>

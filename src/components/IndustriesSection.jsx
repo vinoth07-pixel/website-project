@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Check,
   GraduationCap,
-  Building2,
   Landmark,
   Users,
   CalendarCheck,
@@ -71,7 +70,6 @@ function CoachingStudioVisual() {
 const INDUSTRY_ICONS = {
   coaching: GraduationCap,
   academics: Landmark,
-  realestate: Building2,
 };
 
 export default function IndustriesSection({ onSelectIndustry }) {
@@ -87,19 +85,19 @@ export default function IndustriesSection({ onSelectIndustry }) {
             <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#0F1115] leading-[1.12]">
               Tailored Digital Solutions for{' '}
               <span className="font-editorial italic font-normal text-indigo-600">
-                Three High-Growth
+                Education &amp; Coaching
               </span>{' '}
-              Industries
+              Leaders
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-zinc-600 leading-relaxed">
-            Generic templates don’t convert students, parents, or property buyers. We design
-            vertical-specific digital ecosystems built around your exact sales funnel.
+            Generic templates don’t convert students or parents. We design vertical-specific
+            digital ecosystems built around demo bookings, course clarity, and admissions.
           </p>
         </div>
 
-        {/* 3 Industry Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        {/* 2 Industry Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {INDUSTRIES.map((industry, idx) => {
             const Icon = INDUSTRY_ICONS[industry.id] || GraduationCap;
             return (

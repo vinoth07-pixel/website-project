@@ -9,7 +9,7 @@ import {
   Clock,
   Globe,
 } from 'lucide-react';
-import { RealEstateMockupVisual } from './PortfolioSection';
+import { AcademicsMockupVisual } from './PortfolioSection';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function ProjectModal({ project, onClose, onRequestSimilar }) {
@@ -34,7 +34,6 @@ export default function ProjectModal({ project, onClose, onRequestSimilar }) {
   const industryTypeMap = {
     Coaching: 'Coaching & Training Centre',
     Academics: 'Academic / Educational Institution',
-    'Real Estate': 'Real Estate & Property Business',
   };
 
   return (
@@ -184,8 +183,8 @@ export default function ProjectModal({ project, onClose, onRequestSimilar }) {
                 </div>
               ) : (
                 <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-lg w-full aspect-[16/9]">
-                  {project.customVisual === 'realestate-mockup' ? (
-                    <RealEstateMockupVisual compact />
+                  {project.customVisual === 'academics-mockup' ? (
+                    <AcademicsMockupVisual compact />
                   ) : (
                     <img
                       src={project.image}

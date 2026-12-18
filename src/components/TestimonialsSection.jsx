@@ -17,7 +17,7 @@ export default function TestimonialsSection() {
               <span className="font-editorial italic font-normal text-indigo-600">
                 Founders, Principals
               </span>{' '}
-              &amp; Realty Leaders
+              &amp; Academic Directors
             </h2>
           </div>
 

@@ -23,7 +23,7 @@ const PROCESS_STEPS = [
   {
     step: '01',
     title: 'Discovery & Funnel Audit',
-    desc: 'We map how your students, parents, or property buyers make decisions and structure pages for instant trust.',
+    desc: 'We map how your students and parents evaluate courses, faculty, and admissions—structuring pages for instant trust.',
   },
   {
     step: '02',
@@ -60,7 +60,7 @@ export default function WhyChooseUsSection({ onGetStarted }) {
               <span className="font-editorial italic font-normal text-indigo-400">
                 Design Studio
               </span>
-              . Priced for Growing Businesses.
+              . Priced for Growing Institutes.
             </h2>
           </div>
 

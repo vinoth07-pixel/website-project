@@ -56,8 +56,7 @@ export default function Footer() {
             <AgencyLogo dark />
             <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
               A specialized web design and development studio crafting high-converting
-              digital experiences for Coaching Centres, Academic Institutions, and Real
-              Estate Businesses.
+              digital experiences for Coaching Centres and Academic Institutions.
             </p>
             <div className="flex items-center gap-2.5">
               {SOCIAL_LINKS.map((social) => {
@@ -165,7 +164,7 @@ export default function Footer() {
             reserved.
           </p>
           <p>
-            Crafted for Coaching Centres, Academic Institutions &amp; Real Estate Leaders.
+            Crafted for Coaching Centres &amp; Academic Institutions.
           </p>
         </div>
       </div>

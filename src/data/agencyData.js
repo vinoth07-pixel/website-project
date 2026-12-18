@@ -1,11 +1,11 @@
 export const AGENCY_CONFIG = {
   name: 'VerveCraft',
-  tagline: 'Digital Web Studio',
+  tagline: 'Education Web Studio',
   email: 'hello@vervecraft.studio',
   phoneDisplay: '+91 98765 43210',
   phoneHref: 'tel:+919876543210',
   whatsappNumber: '919876543210',
-  location: 'Indiranagar, Bengaluru • Serving Global Clients',
+  location: 'Indiranagar, Bengaluru • Serving Institutions Worldwide',
   hours: 'Mon – Sat, 9:30 AM – 7:30 PM IST',
   responseTime: 'Replies in under 15 mins on WhatsApp',
 };
@@ -49,25 +49,6 @@ export const INDUSTRIES = [
     accentClass: 'from-sky-600 to-blue-700',
     badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
   },
-  {
-    id: 'realestate',
-    number: '03',
-    title: 'Real Estate & Property Businesses',
-    subtitle: 'Developers, Luxury Brokerages & Commercial Realty',
-    websiteType: 'Real Estate & Property Business',
-    description:
-      'Showcase architectural developments with editorial visuals, filterable property listings, floor-plan downloads, and instant WhatsApp site-visit scheduling.',
-    image: '/images/industry-realestate.jpg',
-    metricLabel: 'Qualified Site Visits',
-    metricValue: '+240%',
-    features: [
-      'Smart Property Filter & Project Microsites',
-      'Interactive Floor Plans & Brochure Downloads',
-      'Direct WhatsApp & CRM Lead Capture',
-    ],
-    accentClass: 'from-amber-600 to-orange-600',
-    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
-  },
 ];
 
 export const SERVICES = [
@@ -75,23 +56,23 @@ export const SERVICES = [
     id: 'custom-dev',
     title: 'Custom Website Development',
     description:
-      'Tailor-made React and modern full-stack architectures engineered from scratch around your institute or property brand—never bloated cookie-cutter templates.',
-    deliverables: ['Clean Modular Codebase', 'Fast Page Transitions', 'Custom Lead Workflows'],
+      'Tailor-made React and modern full-stack architectures engineered from scratch around your coaching institute or academic brand—never bloated cookie-cutter templates.',
+    deliverables: ['Clean Modular Codebase', 'Fast Page Transitions', 'Custom Admission Workflows'],
     iconName: 'Code2',
   },
   {
     id: 'business-design',
     title: 'Business Website Design',
     description:
-      'Behance-inspired editorial layouts, refined typography, and trust-building visual hierarchy crafted to position your organization as the market leader.',
-    deliverables: ['Figma UI/UX Prototype', 'Brand-Matched Palette', 'Conversion Storytelling'],
+      'Behance-inspired editorial layouts, refined typography, and trust-building visual hierarchy crafted to position your institution as the academic leader.',
+    deliverables: ['Figma UI/UX Prototype', 'Brand-Matched Palette', 'Parent & Student Storytelling'],
     iconName: 'Palette',
   },
   {
     id: 'responsive-design',
     title: 'Responsive Web Design',
     description:
-      'Pixel-accurate layouts across smartphones, tablets, and wide desktops—ensuring parents, students, and property buyers browse effortlessly on any screen.',
+      'Pixel-accurate layouts across smartphones, tablets, and wide desktops—ensuring parents and students browse courses, fees, and notices effortlessly on any screen.',
     deliverables: ['Mobile-First Grid', 'Touch-Friendly CTAs', 'Cross-Browser Tested'],
     iconName: 'Smartphone',
   },
@@ -99,7 +80,7 @@ export const SERVICES = [
     id: 'landing-pages',
     title: 'Landing Page Development',
     description:
-      'High-intent campaign pages built for Google & Meta Ads—ideal for new coaching batch launches, annual admissions drives, or luxury tower pre-launches.',
+      'High-intent campaign pages built for Google & Meta Ads—ideal for new coaching batch launches, scholarship tests, and annual school or college admissions drives.',
     deliverables: ['A/B Tested Hero Flow', 'WhatsApp & Form Hooks', 'Sub-Second Load Speed'],
     iconName: 'Rocket',
   },
@@ -107,7 +88,7 @@ export const SERVICES = [
     id: 'maintenance',
     title: 'Website Maintenance',
     description:
-      'Proactive security updates, uptime monitoring, speed tuning, and quick content updates for new batches, academic circulars, or sold-out inventory.',
+      'Proactive security updates, uptime monitoring, speed tuning, and quick content updates for new batch timetables, topper results, and academic circulars.',
     deliverables: ['24/7 Uptime Watch', 'Regular Cloud Backups', 'Priority Content Edits'],
     iconName: 'ShieldCheck',
   },
@@ -115,7 +96,7 @@ export const SERVICES = [
     id: 'seo-friendly',
     title: 'SEO-Friendly Websites',
     description:
-      'Semantic HTML, structured schema markup, optimized Core Web Vitals, and local search readiness so high-intent clients find you organically on Google.',
+      'Semantic HTML, structured schema markup, optimized Core Web Vitals, and local search readiness so prospective students and parents find you organically on Google.',
     deliverables: ['Technical SEO Audit', 'Schema & Meta Setup', '95+ Lighthouse Scores'],
     iconName: 'TrendingUp',
   },
@@ -157,7 +138,7 @@ export const PORTFOLIO_PROJECTS = [
     category: 'Academics',
     badge: 'Academic Institution Website',
     title: 'Oakridge International University',
-    client: 'Oakridge Education Trust • K-12 & Higher Ed',
+    client: 'Oakridge Education Trust • Higher Ed & Research',
     year: '2026',
     duration: '4 Weeks',
     image: '/images/portfolio-academics.jpg',
@@ -183,34 +164,34 @@ export const PORTFOLIO_PROJECTS = [
     accent: 'sky',
   },
   {
-    id: 'aurelia-estates',
-    category: 'Real Estate',
-    badge: 'Real Estate Website',
-    title: 'Aurelia Estates & Residences',
-    client: 'Aurelia Group • Luxury Villas & Urban Towers',
+    id: 'brightbridge-academy',
+    category: 'Academics',
+    badge: 'School & Skill Campus Website',
+    title: 'BrightBridge Global School',
+    client: 'BrightBridge Educational Society • K-12 & STEM',
     year: '2026',
     duration: '3.5 Weeks',
-    image: '/images/industry-realestate.jpg',
-    customVisual: 'realestate-mockup',
+    image: '/images/industry-academics.jpg',
+    customVisual: 'academics-mockup',
     summary:
-      'A sleek architectural property showcase with interactive unit filtering, downloadable floor plans, and one-tap private site-visit scheduling via WhatsApp.',
+      'A sleek school and admissions portal featuring interactive grade-wise curriculum guides, campus tour scheduling, and instant WhatsApp parent counseling.',
     challenge:
-      'High-net-worth buyers browsing paid campaigns dropped off on generic listing portals that failed to convey the architectural craftsmanship of Aurelia’s villas.',
+      'Prospective parents relocating to the city struggled to understand CBSE/IB curriculum pathways, transport routes, and admission timelines on the old static website.',
     solution:
-      'We engineered an editorial dark-and-stone digital gallery pairing full-bleed twilight photography with instant availability filters, EMI estimators, and VIP WhatsApp concierge booking.',
+      'We built a calm, editorial campus showcase pairing sunlit architectural photography with grade-level explorers, transparent fee & scholarship FAQs, and 1-tap campus visit booking.',
     metrics: [
-      { label: 'Site Visits Booked', value: '+240%' },
-      { label: 'Cost Per Lead', value: '-36%' },
+      { label: 'Campus Visits', value: '+215%' },
+      { label: 'Enquiry Drop-off', value: '-38%' },
       { label: 'Page Load', value: '0.8s' },
     ],
     deliverables: [
-      'Bespoke Property Showcase UI',
-      'Interactive Floor Plan & Amenity View',
-      'RERA & Location Connectivity Map',
-      'Instant WhatsApp Site-Visit Scheduler',
+      'Bespoke School Showcase UI',
+      'Interactive Curriculum & Grade Explorer',
+      'Admissions Timeline & Prospectus Hub',
+      'Instant WhatsApp Campus Tour Booking',
     ],
-    liveUrlPreview: 'aureliaestates.com',
-    accent: 'amber',
+    liveUrlPreview: 'brightbridgeschool.edu.in',
+    accent: 'sky',
   },
 ];
 
@@ -218,42 +199,42 @@ export const WHY_CHOOSE_US = [
   {
     title: 'Modern and attractive designs',
     description:
-      'Behance-caliber visual direction with clean whitespace, expressive typography, and purposeful micro-animations that instantly elevate brand trust.',
+      'Behance-caliber visual direction with clean whitespace, expressive typography, and purposeful micro-animations that instantly elevate institutional trust.',
     iconName: 'Sparkles',
     tag: 'Design Craft',
   },
   {
     title: 'Mobile-friendly websites',
     description:
-      'Over 78% of students, parents, and property buyers browse on mobile. Every layout is crafted mobile-first for effortless thumb navigation.',
+      'Over 78% of students and parents browse on mobile. Every layout is crafted mobile-first for effortless thumb navigation across batches and admissions.',
     iconName: 'MonitorSmartphone',
     tag: '100% Responsive',
   },
   {
     title: 'Affordable pricing',
     description:
-      'Transparent milestone-based packages tailored for growing coaching centres, institutions, and property developers—zero hidden agency retainers.',
+      'Transparent milestone-based packages tailored for growing coaching centres, schools, and colleges—zero hidden agency retainers.',
     iconName: 'BadgeDollarSign',
     tag: 'Clear ROI',
   },
   {
     title: 'Fast delivery',
     description:
-      'From discovery call to live launch in 2–4 weeks using our proven vertical component systems, so you never miss an admissions or launch window.',
+      'From discovery call to live launch in 2–4 weeks using our proven education component systems, so you never miss an admissions or batch window.',
     iconName: 'Zap',
     tag: '2–4 Week Launch',
   },
   {
     title: 'Professional support',
     description:
-      'Direct Slack & WhatsApp access to the engineers and designers building your site, plus reliable post-launch care whenever you need updates.',
+      'Direct Slack & WhatsApp access to the engineers and designers building your site, plus reliable post-launch care whenever batches or circulars update.',
     iconName: 'Headphones',
     tag: 'Dedicated Team',
   },
   {
     title: 'Customized solutions',
     description:
-      'Whether you need batch calendars, campus admission forms, or interactive property grids, every feature is tailored to how your business converts.',
+      'Whether you need batch calendars, topper walls, campus admission forms, or faculty directories, every feature is tailored to how your institution grows.',
     iconName: 'Sliders',
     tag: 'Built For You',
   },
@@ -288,23 +269,23 @@ export const TESTIMONIALS = [
   },
   {
     id: 't3',
-    name: 'Vikramaditya Nair',
-    role: 'Managing Partner',
-    business: 'Crestline Luxury Realty',
-    businessType: 'Real Estate Business',
-    initials: 'VN',
-    avatarBg: 'bg-amber-600',
+    name: 'Sandeep Malhotra',
+    role: 'Director & Lead Mentor',
+    business: 'Beacon IAS & Skill Academy',
+    businessType: 'Coaching Centre',
+    initials: 'SM',
+    avatarBg: 'bg-emerald-600',
     rating: 5,
-    resultBadge: '2.4× Site Visits',
+    resultBadge: '2.4× Demo Bookings',
     quote:
-      'Our previous site looked like every other property broker template. VerveCraft built us an architectural showcase that matches our ₹4 Cr+ villas. Buyers download floor plans and book private walkthroughs via WhatsApp every single day.',
+      'Our previous coaching site looked like a generic template. VerveCraft built us an authoritative platform showcasing our faculty mentors, mock test series, and student ranks. Aspirants now book counseling slots via WhatsApp every single day.',
   },
 ];
 
 export const WEBSITE_TYPES = [
   'Coaching & Training Centre',
   'Academic / Educational Institution',
-  'Real Estate & Property Business',
-  'High-Converting Landing Page',
+  'School / College Admissions Portal',
+  'Course Launch Landing Page',
   'Website Redesign & Maintenance',
 ];
