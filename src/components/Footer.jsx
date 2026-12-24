@@ -1,93 +1,66 @@
 import React from 'react';
-import {
-  Mail,
-  Phone,
-  MapPin,
-  MessageCircle,
-  Linkedin,
-  Instagram,
-  Globe,
-  Dribbble,
-} from 'lucide-react';
-import { AgencyLogo } from './Navbar';
-import { AGENCY_CONFIG, SERVICES } from '../data/agencyData';
+import { Mail, Phone, MapPin, ArrowUpRight, MessageCircle } from 'lucide-react';
+import { InsyraaWordmark } from './Navbar';
+import { SITE_CONFIG } from '../config/siteConfig';
+import { PROPERTIES } from '../data/insyraaData';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 const QUICK_LINKS = [
-  { label: 'Home', href: '#top' },
-  { label: 'Industries', href: '#industries' },
-  { label: 'Services', href: '#services' },
-  { label: 'Portfolio', href: '#portfolio' },
-  { label: 'Why Choose Us', href: '#why-us' },
-  { label: 'Testimonials', href: '#testimonials' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About INSYRAA', href: '#about' },
+  { label: 'Featured Properties', href: '#properties' },
+  { label: 'Project Pipeline', href: '#projects' },
+  { label: 'Development Services', href: '#services' },
+  { label: 'Architectural Gallery', href: '#gallery' },
+  { label: 'Schedule a Site Visit', href: '#site-visit' },
+  { label: 'Contact Concierge', href: '#contact' },
 ];
 
-const SOCIAL_LINKS = [
-  {
-    name: 'Behance Portfolio',
-    href: 'https://www.behance.net',
-    icon: Globe,
-  },
-  {
-    name: 'Dribbble',
-    href: 'https://dribbble.com',
-    icon: Dribbble,
-  },
-  {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com',
-    icon: Linkedin,
-  },
-  {
-    name: 'Instagram',
-    href: 'https://www.instagram.com',
-    icon: Instagram,
-  },
-];
-
-export default function Footer() {
+export default function Footer({ onJumpSection, onSelectProperty }) {
   return (
-    <footer className="bg-[#0F1115] text-zinc-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pb-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+    <footer className="bg-[#171717] text-[#F8F6F0]/80 border-t border-[#F8F6F0]/10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-16 pb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-[#F8F6F0]/12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <AgencyLogo dark />
-            <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
-              A specialized web design and development studio crafting high-converting
-              digital experiences for Coaching Centres and Academic Institutions.
+            <InsyraaWordmark light />
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A572]">
+              {SITE_CONFIG.tagline}
             </p>
-            <div className="flex items-center gap-2.5">
-              {SOCIAL_LINKS.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-300 hover:bg-indigo-600 hover:border-indigo-500 hover:text-white transition-colors"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                );
-              })}
+            <p className="text-sm text-[#F8F6F0]/65 leading-relaxed max-w-sm">
+              Real estate and property developers crafting architectural residences,
+              private courtyard villas, and contemporary commercial landmarks.
+            </p>
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              {SITE_CONFIG.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 border border-[#F8F6F0]/15 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F8F6F0]/75 hover:border-[#C5A572] hover:text-[#C5A572] transition-colors"
+                >
+                  {social.label}
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Quick Links
+          <div className="lg:col-span-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C5A572]">
+              Navigation
             </h3>
             <ul className="mt-4 space-y-2.5">
               {QUICK_LINKS.map((link) => (
-                <li key={link.label}>
+                <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-zinc-400 hover:text-white transition-colors"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onJumpSection(link.href);
+                    }}
+                    className="text-sm text-[#F8F6F0]/70 hover:text-[#F8F6F0] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -96,52 +69,53 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
-          <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Our Services
+          {/* Sample Developments */}
+          <div className="lg:col-span-2">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C5A572]">
+              Sample Portfolio
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {SERVICES.map((service) => (
-                <li key={service.id}>
-                  <a
-                    href="#services"
-                    className="text-sm text-zinc-400 hover:text-white transition-colors"
+              {PROPERTIES.map((prop) => (
+                <li key={prop.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProperty(prop.id)}
+                    className="text-left text-sm text-[#F8F6F0]/70 hover:text-[#C5A572] transition-colors cursor-pointer"
                   >
-                    {service.title}
-                  </a>
+                    {prop.title}
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Contact Column */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">
-              Contact Information
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C5A572]">
+              Concierge Desk
             </h3>
-            <ul className="space-y-3 text-sm text-zinc-400">
+            <ul className="space-y-3 text-sm text-[#F8F6F0]/70">
               <li className="flex items-start gap-2.5">
-                <Mail className="h-4 w-4 text-indigo-400 shrink-0 mt-0.5" />
+                <Mail className="h-4 w-4 text-[#C5A572] shrink-0 mt-0.5" />
                 <a
-                  href={`mailto:${AGENCY_CONFIG.email}`}
-                  className="hover:text-white transition-colors"
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="hover:text-[#F8F6F0] transition-colors"
                 >
-                  {AGENCY_CONFIG.email}
+                  {SITE_CONFIG.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="h-4 w-4 text-indigo-400 shrink-0 mt-0.5" />
+                <Phone className="h-4 w-4 text-[#C5A572] shrink-0 mt-0.5" />
                 <a
-                  href={AGENCY_CONFIG.phoneHref}
-                  className="hover:text-white transition-colors"
+                  href={SITE_CONFIG.phoneHref}
+                  className="hover:text-[#F8F6F0] transition-colors"
                 >
-                  {AGENCY_CONFIG.phoneDisplay}
+                  {SITE_CONFIG.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-indigo-400 shrink-0 mt-0.5" />
-                <span>{AGENCY_CONFIG.location}</span>
+                <MapPin className="h-4 w-4 text-[#C5A572] shrink-0 mt-0.5" />
+                <span>{SITE_CONFIG.studioAddress}</span>
               </li>
             </ul>
 
@@ -149,22 +123,21 @@ export default function Footer() {
               href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-2 rounded-xl bg-emerald-600/20 border border-emerald-500/30 px-4 py-2.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-600 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 border border-[#C5A572]/40 bg-[#C5A572]/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#C5A572] hover:bg-[#C5A572] hover:text-[#171717] transition-colors"
             >
               <MessageCircle className="h-4 w-4" />
-              WhatsApp Consultation
+              WhatsApp Advisory
             </a>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        {/* Bottom Copyright & Sample Disclaimer */}
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#F8F6F0]/50">
           <p>
-            © {new Date().getFullYear()} {AGENCY_CONFIG.name} Digital Studio. All rights
-            reserved.
+            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. {SITE_CONFIG.tagline}
           </p>
           <p>
-            Crafted for Coaching Centres &amp; Academic Institutions.
+            Architectural showcase featuring clearly identified sample property concepts.
           </p>
         </div>
       </div>
