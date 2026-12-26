@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:5173/</loc></url>
+  <url><loc>http://localhost:5173/properties</loc></url>
+  <url><loc>http://localhost:5173/properties/solstice-courtyard-villa-type-a</loc></url>
+  <url><loc>http://localhost:5173/properties/veranda-sky-garden-3bhk</loc></url>
+  <url><loc>http://localhost:5173/properties/veranda-corner-residence-4bhk</loc></url>
+  <url><loc>http://localhost:5173/properties/sky-atelier-duplex-penthouse</loc></url>
+  <url><loc>http://localhost:5173/properties/meridian-plaza-corporate-plate</loc></url>
+  <url><loc>http://localhost:5173/projects</loc></url>
+  <url><loc>http://localhost:5173/projects/insyraa-solstice-villas</loc></url>
+  <url><loc>http://localhost:5173/projects/insyraa-veranda-towers</loc></url>
+  <url><loc>http://localhost:5173/projects/insyraa-sky-atelier</loc></url>
+  <url><loc>http://localhost:5173/projects/insyraa-meridian-plaza</loc></url>
+  <url><loc>http://localhost:5173/locations</loc></url>
+  <url><loc>http://localhost:5173/locations/south-ridge-enclave</loc></url>
+  <url><loc>http://localhost:5173/locations/east-park-corridor</loc></url>
+  <url><loc>http://localhost:5173/locations/central-botanical-district</loc></url>
+  <url><loc>http://localhost:5173/locations/north-business-district</loc></url>
+  <url><loc>http://localhost:5173/residential</loc></url>
+  <url><loc>http://localhost:5173/villas</loc></url>
+  <url><loc>http://localhost:5173/apartments</loc></url>
+  <url><loc>http://localhost:5173/commercial</loc></url>
+  <url><loc>http://localhost:5173/plots</loc></url>
+  <url><loc>http://localhost:5173/upcoming-projects</loc></url>
+  <url><loc>http://localhost:5173/about</loc></url>
+  <url><loc>http://localhost:5173/process</loc></url>
+  <url><loc>http://localhost:5173/gallery</loc></url>
+  <url><loc>http://localhost:5173/compare</loc></url>
+  <url><loc>http://localhost:5173/emi-calculator</loc></url>
+  <url><loc>http://localhost:5173/book-site-visit</loc></url>
+  <url><loc>http://localhost:5173/contact</loc></url>
+  <url><loc>http://localhost:5173/privacy</loc></url>
+  <url><loc>http://localhost:5173/terms</loc></url>
+  <url><loc>http://localhost:5173/disclaimer</loc></url>
+</urlset>

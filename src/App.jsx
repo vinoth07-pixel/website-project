@@ -1,164 +1,141 @@
-import React, { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import FeaturedPropertiesSection from './components/FeaturedPropertiesSection';
-import ProjectStagesSection from './components/ProjectStagesSection';
-import ServicesSection from './components/ServicesSection';
-import WhyInsyraaSection from './components/WhyInsyraaSection';
-import GallerySection from './components/GallerySection';
-import SiteVisitSection from './components/SiteVisitSection';
-import ContactSection from './components/ContactSection';
-import PropertyDetailPage from './components/PropertyDetailPage';
-import Footer from './components/Footer';
-import WhatsAppFloat from './components/WhatsAppFloat';
-import { PROPERTIES } from './data/insyraaData';
+import React, { useEffect } from 'react';
+import { Routes, Route, useLocation, Outlet } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { AppProvider } from './context/AppContext';
+import SiteHeader from './components/shared/SiteHeader';
+import SiteFooter from './components/shared/SiteFooter';
+import MobileActionBar from './components/shared/MobileActionBar';
 
-function getPropertyIdFromHash() {
-  const hash = window.location.hash || '';
-  if (hash.startsWith('#property/')) {
-    const id = hash.replace('#property/', '').trim();
-    if (PROPERTIES.some((p) => p.id === id)) return id;
-  }
+import HomePage from './pages/HomePage';
+import PropertiesPage from './pages/PropertiesPage';
+import PropertyDetailPage from './pages/PropertyDetailPage';
+import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import { LocationsIndexPage, LocationDetailPage } from './pages/LocationsPage';
+import ComparePage from './pages/ComparePage';
+import EmiCalculatorPage from './pages/EmiCalculatorPage';
+import {
+  AboutPage,
+  ProcessPage,
+  GalleryPage,
+  ContactPage,
+  BookSiteVisitPage,
+  LegalPage,
+  NotFoundPage,
+} from './pages/StaticPages';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
   return null;
 }
 
-export default function App() {
-  const [activePropertyId, setActivePropertyId] = useState(getPropertyIdFromHash);
-  const [visitPropertyId, setVisitPropertyId] = useState('');
-  const [enquiryPropertyTitle, setEnquiryPropertyTitle] = useState('');
-  const [enquiryPrefillNote, setEnquiryPrefillNote] = useState('');
-
-  useEffect(() => {
-    const onHashChange = () => {
-      setActivePropertyId(getPropertyIdFromHash());
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
-  const activeProperty =
-    PROPERTIES.find((p) => p.id === activePropertyId) || null;
-
-  const scrollToTarget = (selector) => {
-    setTimeout(() => {
-      const el = document.querySelector(selector);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
-  };
-
-  const handleJumpSection = (selector) => {
-    if (activePropertyId) {
-      setActivePropertyId(null);
-      window.history.pushState(null, '', selector);
-      scrollToTarget(selector);
-    } else {
-      window.history.pushState(null, '', selector);
-      scrollToTarget(selector);
-    }
-  };
-
-  const handleNavigateHome = () => {
-    setActivePropertyId(null);
-    window.history.pushState(null, '', '#top');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleSelectProperty = (propertyId) => {
-    setActivePropertyId(propertyId);
-    window.history.pushState(null, '', `#property/${propertyId}`);
-  };
-
-  const handleScheduleVisitForProperty = (propertyId) => {
-    setVisitPropertyId(propertyId);
-    setActivePropertyId(null);
-    window.history.pushState(null, '', '#site-visit');
-    scrollToTarget('#site-visit');
-  };
-
-  const handleEnquireForProperty = (propertyTitle) => {
-    setEnquiryPropertyTitle(propertyTitle);
-    setEnquiryPrefillNote(
-      `I would like to request sample floor-plate details and availability guidance for ${propertyTitle}.`
-    );
-    setActivePropertyId(null);
-    window.history.pushState(null, '', '#contact');
-    scrollToTarget('#contact');
-  };
-
-  const handleInquireService = (serviceTitle) => {
-    setEnquiryPrefillNote(
-      `I am interested in consulting with INSYRAA regarding "${serviceTitle}".`
-    );
-    handleJumpSection('#contact');
-  };
-
+function PublicLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F6F0] text-[#171717]">
-      <Navbar
-        isDetailPage={Boolean(activeProperty)}
-        onNavigateHome={handleNavigateHome}
-        onJumpSection={handleJumpSection}
-      />
-
+      <SiteHeader />
       <main className="flex-1">
-        <AnimatePresence mode="wait">
-          {activeProperty ? (
-            <PropertyDetailPage
-              key={activeProperty.id}
-              property={activeProperty}
-              onBack={handleNavigateHome}
-              onScheduleVisit={handleScheduleVisitForProperty}
-              onEnquireProperty={handleEnquireForProperty}
-            />
-          ) : (
-            <motion.div
-              key="home-landing"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
-            >
-              <HeroSection
-                onExploreProperties={() => handleJumpSection('#properties')}
-                onScheduleVisit={() => handleJumpSection('#site-visit')}
-              />
-
-              <AboutSection
-                onExploreServices={() => handleJumpSection('#services')}
-              />
-
-              <FeaturedPropertiesSection
-                onSelectProperty={handleSelectProperty}
-              />
-
-              <ProjectStagesSection
-                onSelectProperty={handleSelectProperty}
-              />
-
-              <ServicesSection onInquireService={handleInquireService} />
-
-              <WhyInsyraaSection />
-
-              <GallerySection />
-
-              <SiteVisitSection preselectedPropertyId={visitPropertyId} />
-
-              <ContactSection
-                preselectedPropertyTitle={enquiryPropertyTitle}
-                prefilledNote={enquiryPrefillNote}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <Outlet />
       </main>
-
-      <Footer
-        onJumpSection={handleJumpSection}
-        onSelectProperty={handleSelectProperty}
-      />
-      <WhatsAppFloat />
+      <SiteFooter />
+      <MobileActionBar />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <AppProvider>
+        <ScrollToTop />
+        <Routes>
+          {/* Public Showroom Routes */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/properties" element={<PropertiesPage />} />
+            <Route path="/properties/:slug" element={<PropertyDetailPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+            <Route path="/locations" element={<LocationsIndexPage />} />
+            <Route path="/locations/:slug" element={<LocationDetailPage />} />
+
+            {/* Dedicated Category Catalogue Routes */}
+            <Route
+              path="/residential"
+              element={
+                <PropertiesPage
+                  pageTitle="Residential Properties"
+                  pageSubtitle="Sample residential apartments and courtyard villa concepts."
+                />
+              }
+            />
+            <Route
+              path="/apartments"
+              element={
+                <PropertiesPage
+                  presetCategory="Apartments"
+                  pageTitle="Apartments & Residences"
+                  pageSubtitle="Sample sky-garden apartments and double-height penthouse concepts."
+                />
+              }
+            />
+            <Route
+              path="/villas"
+              element={
+                <PropertiesPage
+                  presetCategory="Villas"
+                  pageTitle="Courtyard Villas"
+                  pageSubtitle="Sample low-density detached courtyard villa concepts."
+                />
+              }
+            />
+            <Route
+              path="/commercial"
+              element={
+                <PropertiesPage
+                  presetCategory="Commercial"
+                  pageTitle="Commercial Properties"
+                  pageSubtitle="Sample Grade-A corporate floor plates and plaza developments."
+                />
+              }
+            />
+            <Route
+              path="/plots"
+              element={
+                <PropertiesPage
+                  presetCategory="Residential Plots"
+                  pageTitle="Land & Residential Plots"
+                  pageSubtitle="Verified plotted developments and land parcels when available."
+                />
+              }
+            />
+            <Route
+              path="/upcoming-projects"
+              element={
+                <ProjectsPage
+                  upcomingOnly
+                  pageTitle="Upcoming & Proposed Developments"
+                  pageSubtitle="Preview upcoming and proposed architectural concepts."
+                />
+              }
+            />
+
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/process" element={<ProcessPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/compare" element={<ComparePage />} />
+            <Route path="/emi-calculator" element={<EmiCalculatorPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/book-site-visit" element={<BookSiteVisitPage />} />
+            <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+            <Route path="/terms" element={<LegalPage kind="terms" />} />
+            <Route path="/disclaimer" element={<LegalPage kind="disclaimer" />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </AppProvider>
+    </MotionConfig>
   );
 }
