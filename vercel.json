@@ -3,13 +3,6 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "npm ci",
-  "functions": {
-    "api/index.mjs": {
-      "maxDuration": 10,
-      "includeFiles": "api/data/snapshot.json"
-    }
-  },
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/index" },
     { "source": "/robots.txt", "destination": "/api/index" },
