@@ -13,7 +13,7 @@ import {
 import { supabaseStore } from './supabase-store.mjs';
 import { snapshotStore } from './snapshot-store.mjs';
 
-export const config = { runtime: 'nodejs22.x', maxDuration: 10 };
+export const config = { maxDuration: 10 };
 
 const store = supabaseStore.isConfigured() ? supabaseStore : snapshotStore;
 
