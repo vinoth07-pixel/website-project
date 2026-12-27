@@ -4,7 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { AppProvider } from './context/AppContext';
 import SiteHeader from './components/shared/SiteHeader';
 import SiteFooter from './components/shared/SiteFooter';
-import MobileActionBar from './components/shared/MobileActionBar';
+import MobileBottomNav from './components/shared/MobileBottomNav';
 
 import HomePage from './pages/HomePage';
 import PropertiesPage from './pages/PropertiesPage';
@@ -34,13 +34,13 @@ function ScrollToTop() {
 
 function PublicLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F6F0] text-[#171717]">
+    <div className="public-shell min-h-screen flex flex-col bg-[#F8F6F0] text-[#171717]">
       <SiteHeader />
       <main className="flex-1">
         <Outlet />
       </main>
       <SiteFooter />
-      <MobileActionBar />
+      <MobileBottomNav />
     </div>
   );
 }

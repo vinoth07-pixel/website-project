@@ -36,3 +36,10 @@
     linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
 }
+
+/* Reserve space for the fixed mobile bottom navigation (< 768px only) */
+@media (max-width: 767px) {
+  .public-shell {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
