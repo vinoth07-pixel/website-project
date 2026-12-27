@@ -22,6 +22,7 @@ create table if not exists public.locations (
   latitude double precision,
   longitude double precision,
   description text,
+  is_approximate boolean not null default true,
   verified boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -44,6 +45,10 @@ create table if not exists public.projects (
   rera_url text,
   hero_image text,
   brochure_url text,
+  amenities_json jsonb not null default '[]'::jsonb,
+  highlights_json jsonb not null default '[]'::jsonb,
+  faqs_json jsonb not null default '[]'::jsonb,
+  is_sample boolean not null default true,
   featured boolean not null default false,
   verified boolean not null default false,
   published boolean not null default false,
@@ -79,6 +84,7 @@ create table if not exists public.properties (
   location_id uuid references public.locations(id) on delete set null,
   latitude double precision,
   longitude double precision,
+  is_sample boolean not null default true,
   featured boolean not null default false,
   verified boolean not null default false,
   published boolean not null default false,
@@ -128,6 +134,7 @@ create table if not exists public.project_units (
   unit_type text not null,
   floor integer,
   area numeric(10, 2) not null,
+  area_unit text not null default 'sq. ft.',
   price numeric(14, 2),
   status text not null default 'Available' check (status in ('Available', 'Reserved', 'Sold')),
   reserved_until timestamptz,
@@ -160,6 +167,7 @@ create table if not exists public.site_visits (
   preferred_date date not null,
   preferred_time text not null,
   visitors_count integer default 1,
+  visit_mode text not null default 'In-Person Walkthrough',
   status text not null default 'Pending' check (status in ('Pending', 'Confirmed', 'Rescheduled', 'Completed', 'Cancelled')),
   notes text,
   consent boolean not null default false,
@@ -244,6 +252,14 @@ create policy "Public can read public documents" on public.property_documents
   for select using (public_access = true);
 
 create policy "Public can read locations" on public.locations
+  for select using (true);
+
+create policy "Public can read units of published projects" on public.project_units
+  for select using (
+    exists (select 1 from public.projects p where p.id = project_id and p.published = true)
+  );
+
+create policy "Public can read business settings" on public.business_settings
   for select using (true);
 
 create policy "Public can read published verified testimonials" on public.testimonials

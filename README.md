@@ -5,8 +5,8 @@ A multi-page real estate showroom, property discovery portal, lead & site-visit 
 ## Technology Stack
 
 - **Frontend:** React 19, React Router DOM 7, Vite 6, Tailwind CSS v4, Framer Motion, Lucide React
-- **Backend API:** Node.js HTTP server (`server/index.mjs`) with built-in `node:sqlite` (`server/db.mjs`), request rate limiting (`server/auth.mjs`), and Zod validation
-- **Cloud Database Parity:** PostgreSQL + Row Level Security migration in `supabase/migrations/001_initial_schema.sql`
+- **Backend API:** Node.js HTTP server (`server/index.mjs`) with built-in `node:sqlite` (`server/db.mjs`), request rate limiting (`server/auth.mjs`), and Zod validation; identical Vercel Function in `api/index.mjs`
+- **Cloud Database Parity:** Supabase PostgreSQL (`api/supabase-store.mjs`) + Row Level Security migration in `supabase/migrations/001_initial_schema.sql`, plus an exported read-only data snapshot (`api/data/snapshot.json`) for zero-config preview parity
 
 ## Local Development
 
@@ -32,6 +32,14 @@ A multi-page real estate showroom, property discovery portal, lead & site-visit 
    ```bash
    npm run verify
    ```
+7. Verify Vercel serverless handler parity against the running localhost API:
+   ```bash
+   npm run verify:vercel
+   ```
+
+## Vercel Deployment
+
+See `VERCEL_SETUP.md` for the Supabase Postgres setup and data migration steps. `vercel.json` routes `/api/*`, `/sitemap.xml`, and `/robots.txt` to the single `api/index.mjs` function and applies an SPA fallback to `/index.html` for all public routes.
 
 ## Content & Data Management
 

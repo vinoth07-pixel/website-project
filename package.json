@@ -3,13 +3,19 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "dev:api": "node server/index.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server/index.mjs",
-    "verify": "node server/verify_api.mjs"
+    "verify": "node server/verify_api.mjs",
+    "export:snapshot": "node scripts/export-snapshot.mjs",
+    "migrate:supabase": "node scripts/migrate-sqlite-to-supabase.mjs",
+    "verify:vercel": "node scripts/verify_vercel.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",

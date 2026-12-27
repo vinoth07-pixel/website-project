@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: http://localhost:5173/sitemap.xml
+Sitemap: https://website-project-j46c.vercel.app/sitemap.xml

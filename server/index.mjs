@@ -2,12 +2,24 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { z } from 'zod';
 import { loadEnvFile } from './env.mjs';
 loadEnvFile();
 
 import { db } from './db.mjs';
 import { checkRateLimit } from './auth.mjs';
+import {
+  buildRobotsTxt,
+  buildSitemapXml,
+  enquirySchema,
+  filterProjects,
+  filterProperties,
+  getSiteOrigin,
+  hydrateProject as hydrateProjectRow,
+  hydrateProperty as hydratePropertyRow,
+  normalizeBusinessProfile,
+  normalizeLocation,
+  siteVisitSchema,
+} from './public-logic.mjs';
 
 const PORT = Number(process.env.API_PORT || 3001);
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
@@ -74,16 +86,7 @@ function getBusinessProfile() {
   const row = db
     .prepare(`SELECT setting_value FROM business_settings WHERE setting_key = 'business_profile'`)
     .get();
-  if (!row) return {};
-  const parsed = JSON.parse(row.setting_value);
-  // Automatically disable expired announcement
-  if (parsed.announcement?.enabled && parsed.announcement?.expiresAt) {
-    const exp = Date.parse(parsed.announcement.expiresAt);
-    if (!Number.isNaN(exp) && Date.now() > exp) {
-      parsed.announcement.enabled = false;
-    }
-  }
-  return parsed;
+  return normalizeBusinessProfile(row ? JSON.parse(row.setting_value) : null);
 }
 
 function hydrateProperty(row) {
@@ -106,23 +109,7 @@ function hydrateProperty(row) {
     )
     .all(row.id, row.project_id || '');
 
-  return {
-    ...row,
-    is_sample: Boolean(row.is_sample),
-    featured: Boolean(row.featured),
-    verified: Boolean(row.verified),
-    published: Boolean(row.published),
-    images: images.map((im) => ({ ...im, is_rendering: Boolean(im.is_rendering) })),
-    primary_image: images[0]?.image_url || '/images/insyraa-villa.jpg',
-    project: project
-      ? {
-          ...project,
-          verified: Boolean(project.verified),
-          amenities: JSON.parse(project.amenities_json || '[]'),
-        }
-      : null,
-    documents,
-  };
+  return hydratePropertyRow(row, { images, project, documents });
 }
 
 function hydrateProject(row) {
@@ -144,20 +131,7 @@ function hydrateProject(row) {
     )
     .all(row.id);
 
-  return {
-    ...row,
-    is_sample: Boolean(row.is_sample),
-    featured: Boolean(row.featured),
-    verified: Boolean(row.verified),
-    published: Boolean(row.published),
-    amenities: JSON.parse(row.amenities_json || '[]'),
-    highlights: JSON.parse(row.highlights_json || '[]'),
-    faqs: JSON.parse(row.faqs_json || '[]'),
-    units,
-    available_units_count: units.filter((u) => u.status === 'Available').length,
-    properties: linkedProperties,
-    documents,
-  };
+  return hydrateProjectRow(row, { units, linkedProperties, documents });
 }
 
 function slugify(str) {
@@ -177,106 +151,22 @@ function uniqueSlug(table, desired, currentId = null) {
   return `${baseSlug}-${crypto.randomUUID().slice(0, 6)}`;
 }
 
-function getSiteOrigin(req) {
-  const configured =
-    process.env.VITE_SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || '';
-  if (configured) return configured.replace(/\/+$/, '');
-  const host = req.headers.host || `127.0.0.1:${PORT}`;
-  return `http://${host}`;
-}
-
 function serveSitemap(req, res) {
-  const origin = getSiteOrigin(req);
-  const staticPaths = [
-    '/',
-    '/properties',
-    '/projects',
-    '/locations',
-    '/residential',
-    '/apartments',
-    '/villas',
-    '/commercial',
-    '/plots',
-    '/upcoming-projects',
-    '/about',
-    '/process',
-    '/gallery',
-    '/compare',
-    '/emi-calculator',
-    '/book-site-visit',
-    '/contact',
-    '/privacy',
-    '/terms',
-    '/disclaimer',
-  ];
-  const dynamicPaths = [
-    ...db.prepare(`SELECT slug FROM properties WHERE published = 1`).all().map((r) => `/properties/${r.slug}`),
-    ...db.prepare(`SELECT slug FROM projects WHERE published = 1`).all().map((r) => `/projects/${r.slug}`),
-    ...db.prepare(`SELECT slug FROM locations`).all().map((r) => `/locations/${r.slug}`),
-  ];
-  const urls = [...staticPaths, ...dynamicPaths].map(
-    (p) => `  <url><loc>${origin}${p}</loc></url>`
-  );
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+  const origin = getSiteOrigin({ host: req.headers.host, defaultPort: PORT });
+  const slugs = {
+    properties: db.prepare(`SELECT slug FROM properties WHERE published = 1`).all().map((r) => r.slug),
+    projects: db.prepare(`SELECT slug FROM projects WHERE published = 1`).all().map((r) => r.slug),
+    locations: db.prepare(`SELECT slug FROM locations`).all().map((r) => r.slug),
+  };
   res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
-  res.end(xml);
+  res.end(buildSitemapXml(origin, slugs));
 }
 
 function serveRobots(req, res) {
-  const origin = getSiteOrigin(req);
-  const text = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
+  const origin = getSiteOrigin({ host: req.headers.host, defaultPort: PORT });
   res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end(text);
+  res.end(buildRobotsTxt(origin));
 }
-
-// Validation Schemas
-const enquirySchema = z.object({
-  customer_name: z.string().trim().min(2, 'Full name is required (min 2 chars).').max(120),
-  phone: z
-    .string()
-    .trim()
-    .refine((v) => {
-      const digits = v.replace(/\D/g, '');
-      return digits.length >= 10 && digits.length <= 15;
-    }, 'Enter a valid 10–15 digit phone number.'),
-  email: z
-    .string()
-    .trim()
-    .email('Enter a valid email address.')
-    .optional()
-    .or(z.literal('')),
-  project_id: z.string().optional().nullable(),
-  property_id: z.string().optional().nullable(),
-  budget: z.string().max(80).optional().nullable(),
-  preferred_contact: z.string().max(60).optional().default('Phone / WhatsApp'),
-  message: z.string().trim().min(10, 'Please enter at least 10 characters.').max(2000),
-  source_page: z.string().max(200).optional().default('/'),
-  consent: z.literal(true, {
-    errorMap: () => ({ message: 'Consent is required to submit your enquiry.' }),
-  }),
-});
-
-const siteVisitSchema = z.object({
-  customer_name: z.string().trim().min(2, 'Full name is required.').max(120),
-  phone: z
-    .string()
-    .trim()
-    .refine((v) => {
-      const digits = v.replace(/\D/g, '');
-      return digits.length >= 10 && digits.length <= 15;
-    }, 'Enter a valid 10–15 digit phone number.'),
-  email: z.string().trim().email('Enter a valid email.').optional().or(z.literal('')),
-  project_id: z.string().optional().nullable(),
-  property_id: z.string().optional().nullable(),
-  preferred_date: z.string().min(8, 'Please choose a preferred date.'),
-  preferred_time: z.string().min(2, 'Please choose a preferred time slot.'),
-  visitors_count: z.coerce.number().int().min(1).max(20).optional().default(1),
-  visit_mode: z.string().max(80).optional().default('In-Person Walkthrough'),
-  notes: z.string().max(1000).optional().nullable(),
-  consent: z.literal(true, {
-    errorMap: () => ({ message: 'Consent is required to request a site visit.' }),
-  }),
-});
 
 async function handleApiRequest(req, res, urlObj) {
   const pathname = urlObj.pathname;
@@ -308,17 +198,7 @@ async function handleApiRequest(req, res, urlObj) {
 
     return sendJson(res, 200, {
       business,
-      locations: locations.map((loc) => ({
-        ...loc,
-        verified: Boolean(loc.verified),
-        is_approximate: Boolean(loc.is_approximate),
-        property_count: properties.filter(
-          (pr) => pr.location_id === loc.id || pr.location === loc.name
-        ).length,
-        project_count: projects.filter(
-          (pj) => pj.location_id === loc.id || pj.location === loc.name
-        ).length,
-      })),
+      locations: locations.map((loc) => normalizeLocation(loc, properties, projects)),
       projects,
       properties,
       testimonials,
@@ -327,105 +207,11 @@ async function handleApiRequest(req, res, urlObj) {
 
   // Public Properties Search & Filter
   if (pathname === '/api/properties' && method === 'GET') {
-    const q = (urlObj.searchParams.get('q') || '').trim().toLowerCase();
-    const category = (urlObj.searchParams.get('category') || '').trim();
-    const location = (urlObj.searchParams.get('location') || '').trim().toLowerCase();
-    const projectSlug = (urlObj.searchParams.get('project') || '').trim().toLowerCase();
-    const status = (urlObj.searchParams.get('status') || '').trim();
-    const possession = (urlObj.searchParams.get('possession') || '').trim().toLowerCase();
-    const bhk = urlObj.searchParams.get('bhk');
-    const minPrice = urlObj.searchParams.get('minPrice');
-    const maxPrice = urlObj.searchParams.get('maxPrice');
-    const minArea = urlObj.searchParams.get('minArea');
-    const sort = urlObj.searchParams.get('sort') || 'featured';
-    const page = Math.max(1, Number(urlObj.searchParams.get('page') || 1));
-    const limit = Math.min(50, Math.max(1, Number(urlObj.searchParams.get('limit') || 24)));
-
-    let all = db
+    const all = db
       .prepare(`SELECT * FROM properties WHERE published = 1`)
       .all()
       .map(hydrateProperty);
-
-    if (q) {
-      all = all.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.location.toLowerCase().includes(q) ||
-          p.property_type.toLowerCase().includes(q) ||
-          (p.project?.name || '').toLowerCase().includes(q)
-      );
-    }
-    if (category && category !== 'All') {
-      all = all.filter(
-        (p) => p.property_type.toLowerCase() === category.toLowerCase()
-      );
-    }
-    if (location) {
-      all = all.filter(
-        (p) =>
-          p.location.toLowerCase().includes(location) ||
-          (p.location_id || '').toLowerCase() === location
-      );
-    }
-    if (projectSlug) {
-      all = all.filter(
-        (p) =>
-          (p.project?.slug || '').toLowerCase() === projectSlug ||
-          (p.project_id || '').toLowerCase() === projectSlug
-      );
-    }
-    if (status && status !== 'All') {
-      all = all.filter(
-        (p) => p.availability_status.toLowerCase() === status.toLowerCase()
-      );
-    }
-    if (possession) {
-      all = all.filter((p) => p.possession_status.toLowerCase().includes(possession));
-    }
-    if (bhk && bhk !== 'All') {
-      const bhkNum = Number(bhk);
-      if (!Number.isNaN(bhkNum)) {
-        all = all.filter((p) => p.bhk === bhkNum);
-      }
-    }
-    if (minPrice) {
-      const minP = Number(minPrice);
-      if (!Number.isNaN(minP)) all = all.filter((p) => p.price !== null && p.price >= minP);
-    }
-    if (maxPrice) {
-      const maxP = Number(maxPrice);
-      if (!Number.isNaN(maxP)) all = all.filter((p) => p.price !== null && p.price <= maxP);
-    }
-    if (minArea) {
-      const minA = Number(minArea);
-      if (!Number.isNaN(minA)) {
-        all = all.filter((p) => (p.built_up_area || p.plot_area || 0) >= minA);
-      }
-    }
-
-    if (sort === 'newest') {
-      all.sort((a, b) => b.created_at.localeCompare(a.created_at));
-    } else if (sort === 'price_asc') {
-      all.sort((a, b) => (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER));
-    } else if (sort === 'price_desc') {
-      all.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
-    } else if (sort === 'area_desc') {
-      all.sort((a, b) => (b.built_up_area || b.plot_area || 0) - (a.built_up_area || a.plot_area || 0));
-    } else {
-      all.sort((a, b) => Number(b.featured) - Number(a.featured));
-    }
-
-    const total = all.length;
-    const start = (page - 1) * limit;
-    const items = all.slice(start, start + limit);
-
-    return sendJson(res, 200, {
-      items,
-      total,
-      page,
-      totalPages: Math.max(1, Math.ceil(total / limit)),
-    });
+    return sendJson(res, 200, filterProperties(all, urlObj.searchParams));
   }
 
   // Single Property Detail
@@ -440,25 +226,11 @@ async function handleApiRequest(req, res, urlObj) {
 
   // Projects Index & Detail
   if (pathname === '/api/projects' && method === 'GET') {
-    const status = (urlObj.searchParams.get('status') || '').trim();
-    const type = (urlObj.searchParams.get('type') || '').trim();
-    const location = (urlObj.searchParams.get('location') || '').trim().toLowerCase();
-
-    let rows = db
+    const all = db
       .prepare(`SELECT * FROM projects WHERE published = 1 ORDER BY featured DESC, created_at DESC`)
       .all()
       .map(hydrateProject);
-
-    if (status && status !== 'All') {
-      rows = rows.filter((p) => p.project_status.toLowerCase() === status.toLowerCase());
-    }
-    if (type && type !== 'All') {
-      rows = rows.filter((p) => p.project_type.toLowerCase() === type.toLowerCase());
-    }
-    if (location) {
-      rows = rows.filter((p) => p.location.toLowerCase().includes(location));
-    }
-    return sendJson(res, 200, { items: rows });
+    return sendJson(res, 200, filterProjects(all, urlObj.searchParams));
   }
 
   if (pathname.startsWith('/api/projects/') && method === 'GET') {
