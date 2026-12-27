@@ -1,6 +1,10 @@
 // Read-only parity fallback using the exact public dataset exported from localhost SQLite.
 // Form submissions require Supabase credentials (see VERCEL_SETUP.md).
-import snapshot from './data/snapshot.json' with { type: 'json' };
+import fs from 'node:fs';
+
+const snapshot = JSON.parse(
+  fs.readFileSync(new URL('./data/snapshot.json', import.meta.url), 'utf8')
+);
 
 function notConfigured() {
   const err = new Error(
