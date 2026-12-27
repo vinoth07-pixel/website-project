@@ -28,7 +28,7 @@ async function assertSameJson(p) {
 async function run() {
   const config = JSON.parse(fs.readFileSync(path.resolve('vercel.json'), 'utf8'));
   assert.equal(config.outputDirectory, 'dist');
-  assert.equal(config.functions['api/index.mjs'].runtime, 'nodejs22.x');
+  assert.ok(config.functions['api/index.mjs']);
   assert.ok(config.rewrites.some((r) => r.source === '/api/(.*)' && r.destination === '/api/index'));
   assert.ok(config.rewrites.some((r) => r.source === '/sitemap.xml' && r.destination === '/api/index'));
   assert.ok(config.rewrites.some((r) => r.source === '/(.*)' && r.destination === '/index.html'));

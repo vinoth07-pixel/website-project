@@ -6,7 +6,6 @@
   "installCommand": "npm ci",
   "functions": {
     "api/index.mjs": {
-      "runtime": "nodejs22.x",
       "maxDuration": 10,
       "includeFiles": "api/data/snapshot.json"
     }
